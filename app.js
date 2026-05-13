@@ -14,6 +14,8 @@ const taskRoutes = require('./routes/tasks');
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
@@ -50,9 +52,12 @@ const defaultLimiter = rateLimit({
 });
 app.use(defaultLimiter);
 
+const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+
 app.use((req, res, next) => {
   res.locals.currentUser = req.user || null;
   res.locals.csrfToken = req.csrfToken();
+  res.locals.googleEnabled = googleEnabled;
   res.locals.flashMessages = {
     success: req.flash('success'),
     error: req.flash('error'),

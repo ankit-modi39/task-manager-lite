@@ -32,17 +32,23 @@ router.post('/signup', signupLimiter, async (req, res, next) => {
       return res.redirect('/signup');
     }
 
+    const autoVerify = process.env.AUTO_VERIFY_EMAIL === 'true';
+
     const user = User.build({
       email,
       name,
       oauth_provider: 'local',
-      email_verified: false,
+      email_verified: autoVerify,
     });
     await user.setPassword(password);
     await user.save();
 
-    await sendVerificationEmail(user, req);
-    req.flash('info', 'Please check your email to verify your account');
+    if (autoVerify) {
+      req.flash('success', 'Account created! You can now log in.');
+    } else {
+      await sendVerificationEmail(user, req);
+      req.flash('info', 'Please check your email to verify your account');
+    }
     return res.redirect('/login');
   } catch (err) {
     next(err);

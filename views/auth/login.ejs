@@ -24,11 +24,13 @@
             <p>Don't have an account? <a href="/signup">Sign up</a></p>
         </div>
 
+        <% if (googleEnabled) { %>
         <div class="oauth-buttons">
             <a href="/login/google" class="google-btn">
                 <button>Login with Google</button>
             </a>
         </div>
+        <% } %>
     </div>
 </body>
 </html>
