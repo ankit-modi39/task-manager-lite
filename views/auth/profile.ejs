@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <title>Profile - Task Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main>
+        <%- include('../partials/flash') %>
+
+        <section class="profile-section">
+            <h2>User Profile</h2>
+
+            <div class="profile-info">
+                <div class="profile-field">
+                    <strong>Name:</strong>
+                    <span><%= currentUser.name %></span>
+                </div>
+
+                <div class="profile-field">
+                    <strong>Email:</strong>
+                    <span><%= currentUser.email %></span>
+                </div>
+
+                <div class="profile-field">
+                    <strong>Account Type:</strong>
+                    <span><%= (currentUser.oauth_provider || '').charAt(0).toUpperCase() + (currentUser.oauth_provider || '').slice(1) %></span>
+                </div>
+
+                <div class="profile-field">
+                    <strong>Tasks:</strong>
+                    <span><%= taskCount %></span>
+                </div>
+            </div>
+
+            <% if (currentUser.oauth_provider === 'local') { %>
+            <div class="profile-actions">
+                <h3>Update Password</h3>
+                <form method="POST" action="/update-password" class="update-password-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <input type="password" name="current_password" placeholder="Current Password" required>
+                    <input type="password" name="new_password" placeholder="New Password" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm New Password" required>
+                    <button type="submit">Update Password</button>
+                </form>
+            </div>
+            <% } %>
+
+            <div class="danger-zone">
+                <h3>Danger Zone</h3>
+                <form method="POST" action="/delete-account" onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="delete-account-btn">Delete Account</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

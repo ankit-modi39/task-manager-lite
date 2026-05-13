@@ -1,0 +1,21 @@
+<header>
+    <nav>
+        <div class="nav-left">
+            <a href="/">Task Manager</a>
+        </div>
+        <div class="nav-right">
+            <% if (currentUser) { %>
+                <div class="dropdown">
+                    <button class="dropbtn"><%= currentUser.name %></button>
+                    <div class="dropdown-content">
+                        <a href="/profile">Profile</a>
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/signup">Signup</a>
+            <% } %>
+        </div>
+    </nav>
+</header>

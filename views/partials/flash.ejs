@@ -1,0 +1,11 @@
+<% const categories = ['success', 'error', 'info', 'default']; %>
+<% const hasAny = categories.some(c => flashMessages[c] && flashMessages[c].length); %>
+<% if (hasAny) { %>
+    <div class="flash-messages">
+        <% categories.forEach(function(category) { %>
+            <% (flashMessages[category] || []).forEach(function(message) { %>
+                <div class="flash-message <%= category === 'default' ? '' : category %>"><%= message %></div>
+            <% }); %>
+        <% }); %>
+    </div>
+<% } %>

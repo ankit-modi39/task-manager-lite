@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <title>Resend Verification Email - Task Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <div class="auth-form">
+        <h2>Resend Verification Email</h2>
+
+        <%- include('../partials/flash') %>
+
+        <p>Please enter your email address to receive a new verification link.</p>
+
+        <form method="POST" action="/resend-verification">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="email" name="email" placeholder="Email" required>
+            <button type="submit">Resend Verification Email</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Remember your account? <a href="/login">Login</a></p>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

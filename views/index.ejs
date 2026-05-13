@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <div class="notification-container"></div>
+        <%- include('partials/flash') %>
+
+        <section id="task-form-section">
+            <h2>Add a New Task</h2>
+            <form id="task-form" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="text" id="title" name="title" placeholder="Task Title" required>
+                <textarea id="description" name="description" placeholder="Task Description" required></textarea>
+                <input type="date" id="due_date" name="due_date">
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section id="task-list-section">
+            <h2>Your Tasks</h2>
+            <% if (tasks && tasks.length) { %>
+                <ul id="task-list">
+                    <% tasks.forEach(function(task) { %>
+                    <li id="<%= task.id %>" class="<%= task.completed ? 'completed' : '' %>">
+                        <span class="task-content <%= task.completed ? 'completed' : '' %>">
+                            <%= task.title %> - <%= task.description %> (Due: <%= task.due_date || 'None' %>)
+                        </span>
+                        <div class="task-actions">
+                            <input
+                                type="checkbox"
+                                id="checkbox-<%= task.id %>"
+                                <%= task.completed ? 'checked' : '' %>
+                            >
+                            <button data-task-id="<%= task.id %>" class="delete-task-btn">Delete</button>
+                        </div>
+                    </li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <div class="no-tasks-message">
+                    <p>No tasks available. Add a new task above!</p>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
